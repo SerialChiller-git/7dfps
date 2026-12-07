@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://busrt3krnynth"]
+
+[ext_resource type="Script" uid="uid://cmmsimmu2r2wc" path="res://scripts/Enemy.cs" id="2_enemy"]
+[ext_resource type="Texture2D" uid="uid://dnmqjci305ieg" path="res://sprites/new-sheet1.png" id="2_md0e3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ra3w"]
+atlas = ExtResource("2_md0e3")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lbhrr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ra3w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kkjn3"]
+
+[node name="Enemy" type="Node3D" unique_id=493971271]
+script = ExtResource("2_enemy")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=873611732]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="RigidBody3D" unique_id=779483105]
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_lbhrr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1395284839]
+shape = SubResource("CapsuleShape3D_kkjn3")

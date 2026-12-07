@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dfcrg273k0qcr"]
+
+[ext_resource type="Script" uid="uid://dswedv0mvx715" path="res://scripts/Spawner.cs" id="1_2vbf6"]
+[ext_resource type="PackedScene" uid="uid://busrt3krnynth" path="res://scenes/enemy.tscn" id="2_ik2nu"]
+
+[sub_resource type="Curve3D" id="Curve3D_8xlu4"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.2922974, -0.16345215, 0.8571167, 0, 0, 0, 0, 0, 0, -0.79571533, 0.6085205, -0.87872314, 0, 0, 0, 0, 0, 0, 1.2315674, 0.2989502, -1.0999756, 0, 0, 0, 0, 0, 0, 1.0793152, -0.55578613, 0.65844727, 0, 0, 0, 0, 0, 0, -1.3031921, -0.17285156, 0.87854004),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="spawner" type="Node3D" unique_id=1553965505]
+script = ExtResource("1_2vbf6")
+Enemy = ExtResource("2_ik2nu")
+
+[node name="MobTimer" type="Timer" parent="." unique_id=1311358880]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1481716098]
+one_shot = true
+
+[node name="MobPath" type="Path3D" parent="." unique_id=295231991]
+curve = SubResource("Curve3D_8xlu4")
+
+[node name="MobSpawnLocation" type="PathFollow3D" parent="MobPath" unique_id=1064207328]
+transform = Transform3D(0.96143204, -0.10813133, -0.2528953, -7.450581e-09, 0.9194769, -0.393144, 0.27504256, 0.37798125, 0.8840146, -1.2922974, -0.16345215, 0.8571167)
+
+[connection signal="timeout" from="MobTimer" to="." method="OnMobTimerTimeout"]
+[connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]

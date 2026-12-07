@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://camtfdprwplm8"]
+
+[ext_resource type="Script" uid="uid://cdoi7heheb1d4" path="res://scripts/Player.cs" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://dsv0ushhshcfk" path="res://sprites/sheet1.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://dch1i1n2qpjcy" path="res://sprites/crosshair.png" id="3_qhqgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("2_g2els")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("2_g2els")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("2_g2els")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("2_g2els")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lsgm8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}],
+"loop": 0,
+"name": &"shoot_animation",
+"speed": 8.0
+}]
+
+[node name="Player" type="Node3D" unique_id=1763091041]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2091327026 node_paths=PackedStringArray("raycast", "gunAnimation")]
+script = ExtResource("1_3vyb7")
+raycast = NodePath("Head/Camera3D/RayCast3D")
+gunAnimation = NodePath("CanvasLayer/GunBase/GunAnimation")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1059626367]
+shape = SubResource("CapsuleShape3D_u8vuu")
+
+[node name="Head" type="Node3D" parent="CharacterBody3D" unique_id=150414563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.040039063, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=2133821750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.011196375, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="CharacterBody3D/Head/Camera3D" unique_id=329168652]
+collision_mask = 3
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody3D" unique_id=781412831]
+
+[node name="GunBase" type="Control" parent="CharacterBody3D/CanvasLayer" unique_id=806120780]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="GunAnimation" type="AnimatedSprite2D" parent="CharacterBody3D/CanvasLayer/GunBase" unique_id=980466967]
+position = Vector2(290.99997, -123)
+scale = Vector2(7.773437, 5.1455073)
+sprite_frames = SubResource("SpriteFrames_lsgm8")
+animation = &"shoot_animation"
+
+[node name="TextureRect" type="TextureRect" parent="CharacterBody3D/CanvasLayer" unique_id=1544295370]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("3_qhqgy")
+stretch_mode = 3
+
+[connection signal="animation_finished" from="CharacterBody3D/CanvasLayer/GunBase/GunAnimation" to="CharacterBody3D" method="OnAnimationFinish"]

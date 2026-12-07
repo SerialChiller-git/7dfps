@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://du7xhe1i2co15"]
+
+[ext_resource type="PackedScene" uid="uid://camtfdprwplm8" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://dfcrg273k0qcr" path="res://scenes/spawner.tscn" id="2_yqjtg"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kkjn3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kkjn3"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uwrxv"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kkjn3"]
+
+[node name="Game" type="Node3D" unique_id=195141125]
+
+[node name="Player" parent="." unique_id=1763091041 instance=ExtResource("1_uwrxv")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=390003519]
+transform = Transform3D(13.977836, 0, 0, 0, 1, 0, 0, 0, 7.4009295, -0.042227983, -1.0137355, 0)
+mesh = SubResource("PlaneMesh_kkjn3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=854214368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.200005, 0)
+light_color = Color(1, 1, 0.11372549, 1)
+light_energy = 5.277
+light_indirect_energy = 1.055
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1715561655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+mesh = SubResource("CylinderMesh_kkjn3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=694813763]
+physics_material_override = SubResource("PhysicsMaterial_uwrxv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1679189345]
+shape = SubResource("CylinderShape3D_kkjn3")
+
+[node name="spawner" parent="." unique_id=1553965505 instance=ExtResource("2_yqjtg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.944337, 3.1283793, 2.622675)
