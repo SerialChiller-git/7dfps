@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://x7kattqra6nt"]
+
+[node name="InteractionLabel" type="Node3D" unique_id=852802973]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=195621932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69595015, 0)
+layers = 512
+billboard = 2
+text = "Press E to Interact"

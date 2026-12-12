@@ -1,28 +1,21 @@
 [gd_scene format=3 uid="uid://du7xhe1i2co15"]
 
 [ext_resource type="PackedScene" uid="uid://camtfdprwplm8" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://bitd50ps4yn6k" path="res://textures/METALTILE.png" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://dfcrg273k0qcr" path="res://scenes/spawner.tscn" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://p3ofyyivelbk" path="res://sprites/table and scary man.png" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://fykh7pnnkqto" path="res://scenes/wall.tscn" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://bbl0lx3yymo1" path="res://scripts/interaction_logic.cs" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://x7kattqra6nt" path="res://scenes/interaction_label.tscn" id="6_u5sy4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kkjn3"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_kkjn3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lnu2h"]
-atlas = ExtResource("3_lnu2h")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_yqjtg"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lnu2h")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_fyflt"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5mna"]
+albedo_texture = ExtResource("2_iywne")
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lbhrr"]
 atlas = ExtResource("3_lnu2h")
@@ -41,6 +34,8 @@ animations = [{
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iywne"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kkjn3"]
+
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_kkjn3"]
 
 [node name="Game" type="Node3D" unique_id=195141125]
@@ -48,9 +43,17 @@ animations = [{
 [node name="Player" parent="." unique_id=1763091041 instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.475738, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=390003519]
-transform = Transform3D(13.977836, 0, 0, 0, 1, 0, 0, 0, 7.4009295, -0.05831647, -1.0208704, 0.010745525)
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=61588463]
+transform = Transform3D(13.977835, 0, 0, 0, 1, 0, 0, 0, 7.400929, -0.05831647, -1.0208704, 0.010745525)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2142694442]
+transform = Transform3D(3.6000004, 0, 0, 0, 1, 0, 0, 0, 2.4000006, 0, 0, 0)
+shape = SubResource("BoxShape3D_kkjn3")
+
+[node name="floor" type="MeshInstance3D" parent="StaticBody3D" unique_id=390003519]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 mesh = SubResource("PlaneMesh_kkjn3")
+surface_material_override/0 = SubResource("StandardMaterial3D_l5mna")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=854214368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.021311, 0)
@@ -59,17 +62,8 @@ light_indirect_energy = 1.055
 [node name="spawner" parent="." unique_id=1553965505 instance=ExtResource("2_yqjtg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.247365, 2.3925142, 2.622675)
 
-[node name="table" type="AnimatedSprite3D" parent="." unique_id=2035652640]
-transform = Transform3D(0.011963405, 0, -0.9999285, 0, 1, 0, 0.9999285, 0, 0.011963405, 2.748625, -0.371486, 0.18866754)
-sprite_frames = SubResource("SpriteFrames_yqjtg")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="table" unique_id=1905097699]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="table/StaticBody3D" unique_id=1675458187]
-shape = SubResource("BoxShape3D_fyflt")
-
 [node name="demon" type="AnimatedSprite3D" parent="." unique_id=279128958]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2274814, 0, 1.8488607)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.507605, 0, 0.061945915)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_kkjn3")
 
@@ -77,6 +71,19 @@ sprite_frames = SubResource("SpriteFrames_kkjn3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="demon/StaticBody3D" unique_id=1508367252]
 shape = SubResource("CapsuleShape3D_iywne")
+
+[node name="interactor" type="Area3D" parent="demon" unique_id=1192341282 node_paths=PackedStringArray("interactionLabel")]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("5_p57ef")
+interactionLabel = NodePath("../InteractionLabel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="demon/interactor" unique_id=816903309]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_kkjn3")
+
+[node name="InteractionLabel" parent="demon" unique_id=852802973 instance=ExtResource("6_u5sy4")]
+visible = false
 
 [node name="invinsible wall" type="StaticBody3D" parent="." unique_id=661673462]
 collision_mask = 4
@@ -96,3 +103,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.
 
 [node name="wall4" parent="." unique_id=1480283375 instance=ExtResource("4_lbhrr")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.445391, 0, 0)
+
+[connection signal="body_entered" from="demon/interactor" to="demon/interactor" method="OnBodyEntered"]
+[connection signal="body_exited" from="demon/interactor" to="demon/interactor" method="OnBodyExit"]

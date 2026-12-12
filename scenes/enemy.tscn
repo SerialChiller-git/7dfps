@@ -25,6 +25,7 @@ script = ExtResource("2_enemy")
 enemyRigidBody = NodePath("EnemyRigidBody")
 
 [node name="EnemyRigidBody" type="RigidBody3D" parent="." unique_id=873611732]
+collision_layer = 2
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="EnemyRigidBody" unique_id=779483105]
 billboard = 2

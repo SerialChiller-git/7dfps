@@ -50,7 +50,7 @@ animations = [{
 [node name="Player" type="Node3D" unique_id=1763091041]
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2091327026 node_paths=PackedStringArray("raycast", "gunAnimation")]
-collision_layer = 6
+collision_layer = 4
 script = ExtResource("1_3vyb7")
 raycast = NodePath("Head/Camera3D/RayCast3D")
 gunAnimation = NodePath("CanvasLayer/GunBase/GunAnimation")
