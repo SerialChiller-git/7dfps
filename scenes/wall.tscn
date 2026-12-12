@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://fykh7pnnkqto"]
+
+[ext_resource type="Texture2D" uid="uid://dfkvhq7yttmiq" path="res://textures/wall_blue_stripes_small.png" id="1_wykyb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iit7l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ueuyi"]
+albedo_texture = ExtResource("1_wykyb")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv2_triplanar = true
+uv2_world_triplanar = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_lsgm8"]
+
+[node name="Node3D" type="Node3D" unique_id=1045470064]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=698762312]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1253372454]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_iit7l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=225538474]
+material_override = SubResource("StandardMaterial3D_ueuyi")
+mesh = SubResource("QuadMesh_lsgm8")

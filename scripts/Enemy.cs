@@ -3,11 +3,17 @@ using System;
 
 public partial class Enemy : Node3D
 {
-	public Vector3 velocity {get ; set; }
 
-	public override void _PhysicsProcess(double delta)
+	[Export] public RigidBody3D enemyRigidBody {get; set ;}
+	public override void _Ready()
 	{
-		Position += velocity * (float)delta;
+		
 	}
+
+	public void SetVelocity(Vector3 velocity)
+	{
+		enemyRigidBody.LinearVelocity = velocity;
+	}
+
 
 }
