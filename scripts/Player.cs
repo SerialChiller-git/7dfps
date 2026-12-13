@@ -11,10 +11,19 @@ public partial class Player : CharacterBody3D
 	[Export] public RayCast3D raycast;
 
 	[Export] public AnimatedSprite2D gunAnimation;
+
+	[Export] public Label cash;
+
+	[Export] public AudioStreamPlayer walkAudio;
+	[Export] public AudioStreamPlayer gunAudio;
+	
+	[Export] public AudioStreamPlayer deathAudioPlayer;
+	private static int money = 0;
 	public const float Speed = 5.0f;
 	
 	private Node3D _head;
 	private float _pitch;
+	private bool _isDead;
 	
 	private bool isShooting = false;
 	private bool isReloading = false;
@@ -36,16 +45,52 @@ public partial class Player : CharacterBody3D
 
 			GD.Print($"Hit {collider}");
 
-			if (collider != null && collider.HasMethod("gotShot"))
+			if (collider is Node colliderNode && colliderNode.GetParent() is Enemy enemy)
 			{
-				collider.Call("gotShot");
+				enemy.gotShot();
 			}
 			isShooting = true;
 			gunAnimation.Play("shoot_animation");
+			gunAudio.Play();
 		}
 		
 		
 	}
+
+	public void Die()
+	{
+		if (_isDead)
+		{
+			return;
+		}
+		_isDead = true;
+		money = Math.Max(0, money - 20);
+		interaction_logic.isPlaying = false;
+		deathAudioPlayer.Finished += OnDeathAudioFinished;
+		deathAudioPlayer.Play();
+	}
+
+	private void OnDeathAudioFinished()
+	{
+		GetTree().CallDeferred("reload_current_scene");
+	}
+
+	public void AwardRoundReward()
+	{
+		money += 10;
+		cash.Text = $"${money}k / 100k";
+
+		if (money >= 100)
+		{
+			interaction_logic.isPlaying = false;
+			Error error = GetTree().ChangeSceneToFile("res://scenes/victory.tscn");
+			if (error != Error.Ok)
+			{
+				GD.PushError($"Could not open victory scene: {error}");
+			}
+		}
+	}
+
 
 	public override void _Ready()
 	{
@@ -53,10 +98,16 @@ public partial class Player : CharacterBody3D
 		raycast.TargetPosition = new Vector3(0f, 0f, -range);
 		raycast.Enabled = true;
 		Input.MouseMode = Input.MouseModeEnum.Captured;
+		cash.Text = $"${money} / 100k";
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		if (_isDead)
+		{
+			return;
+		}
+
 		if(@event is InputEventMouseMotion motion && 
 			Input.MouseMode == Input.MouseModeEnum.Captured &&
 			_head != null
@@ -82,6 +133,10 @@ public partial class Player : CharacterBody3D
 
 	public override void _PhysicsProcess(double delta)
 	{	
+		if (_isDead)
+		{
+			return;
+		}
 
 		Vector3 velocity = Velocity;
 
@@ -93,11 +148,16 @@ public partial class Player : CharacterBody3D
 		{
 			velocity.X = direction.X * Speed;
 			velocity.Z = direction.Z * Speed;
+			if (!walkAudio.Playing)
+			{
+				walkAudio.Play();
+			}
 		}
 		else
 		{
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
 			velocity.Z = Mathf.MoveToward(Velocity.Z, 0, Speed);
+			walkAudio.Stop();
 		}
 
 		Velocity = velocity;

@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cdoi7heheb1d4" path="res://scripts/Player.cs" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dsv0ushhshcfk" path="res://sprites/sheet1.png" id="2_g2els"]
 [ext_resource type="Texture2D" uid="uid://dch1i1n2qpjcy" path="res://sprites/crosshair.png" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://8bsl0bfx8hyu" path="res://sounds/footsteps.mp3" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://csqe4ukqan1ps" path="res://sounds/gunshot.wav" id="5_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://c7xfa354o2i6c" path="res://sounds/deathgood.wav" id="6_tuyoq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
@@ -49,11 +52,15 @@ animations = [{
 
 [node name="Player" type="Node3D" unique_id=1763091041]
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2091327026 node_paths=PackedStringArray("raycast", "gunAnimation")]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2091327026 node_paths=PackedStringArray("raycast", "gunAnimation", "cash", "walkAudio", "gunAudio", "deathAudioPlayer")]
 collision_layer = 4
 script = ExtResource("1_3vyb7")
 raycast = NodePath("Head/Camera3D/RayCast3D")
 gunAnimation = NodePath("CanvasLayer/GunBase/GunAnimation")
+cash = NodePath("CanvasLayer/cashLabel")
+walkAudio = NodePath("../walkAudioPlayer")
+gunAudio = NodePath("../gunshotAudioPlayer")
+deathAudioPlayer = NodePath("../deathAudioPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1059626367]
 shape = SubResource("CapsuleShape3D_u8vuu")
@@ -106,5 +113,25 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
 texture = ExtResource("3_qhqgy")
 stretch_mode = 3
+
+[node name="cashLabel" type="Label" parent="CharacterBody3D/CanvasLayer" unique_id=1355766694]
+offset_left = 82.0
+offset_top = 64.0
+offset_right = 122.0
+offset_bottom = 87.0
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 30
+
+[node name="walkAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1554761072]
+stream = ExtResource("4_dqkch")
+volume_db = -3.65
+
+[node name="gunshotAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=767359939]
+stream = ExtResource("5_qlg0r")
+volume_db = -1.825
+
+[node name="deathAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1948762457]
+stream = ExtResource("6_tuyoq")
+volume_db = -5.474
 
 [connection signal="animation_finished" from="CharacterBody3D/CanvasLayer/GunBase/GunAnimation" to="CharacterBody3D" method="OnAnimationFinish"]

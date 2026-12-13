@@ -24,3 +24,26 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# 2dog-generated web export project
+7dfps.web/
+
+# 2dog backup and generated solution/configuration files
+*.csproj.old
+*.sln.old
+*.slnx
+Directory.Build.props
+Directory.Build.targets
+global.json
+
+# .NET build outputs
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.binlog
+
+# IDE and user-specific files
+.vs/
+.idea/
+*.user
+*.suo
